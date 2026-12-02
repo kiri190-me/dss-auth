@@ -42,7 +42,7 @@ const INVENTORY = {
 };
 const LEAVE = {
   clientId: "dss-leave",
-  name: "휴가 관리",
+  name: "휴가/외근 관리",
   delegationsUrl: "http://leave.test/api/integration/delegations",
 };
 
@@ -251,7 +251,7 @@ test("🔴 한 곳이 500 이면 전파 실패다 — 어디가 안 됐는지 �
   );
   assert.equal(
     describeDelegationPushFailure(result),
-    "휴가 관리에 결재권 위임을 전달하지 못했습니다. 잠시 뒤 다시 시도해 주세요."
+    "휴가/외근 관리에 결재권 위임을 전달하지 못했습니다. 잠시 뒤 다시 시도해 주세요."
   );
 });
 
@@ -368,8 +368,8 @@ function propagator(answers: boolean[]) {
       ok,
       outcomes: [
         ok
-          ? { clientId: "dss-leave", name: "휴가 관리", ok: true, outcome: "stored" }
-          : { clientId: "dss-leave", name: "휴가 관리", ok: false, reason: "http_500" },
+          ? { clientId: "dss-leave", name: "휴가/외근 관리", ok: true, outcome: "stored" }
+          : { clientId: "dss-leave", name: "휴가/외근 관리", ok: false, reason: "http_500" },
       ],
     };
   };

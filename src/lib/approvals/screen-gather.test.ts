@@ -31,7 +31,7 @@ const INVENTORY: ApprovalSource = {
 };
 const LEAVE: ApprovalSource = {
   clientId: "dss-leave",
-  name: "휴가 관리",
+  name: "휴가/외근 관리",
   approvalsUrl: "http://leave.test/api/integration/approvals",
 };
 
@@ -243,7 +243,7 @@ test("🔴 `unavailable` 과 `failed` 가 다르게 올라오고, degraded 는 f
     { clientId: "dss-inventory", name: "재고 관리", status: "failed", reason: "http_503" },
     {
       clientId: "dss-leave",
-      name: "휴가 관리",
+      name: "휴가/외근 관리",
       status: "unavailable",
       reason: "employee_not_linked",
     },
@@ -324,7 +324,7 @@ test("🔴 주소를 몰라 **묻지도 못한** 시스템은 조용히 빠지�
 
   const inbox = await gatherScreenApprovals({
     sources: [AS],
-    unreachable: [{ clientId: "dss-leave", name: "휴가 관리", reason: "no_launcher_url" }],
+    unreachable: [{ clientId: "dss-leave", name: "휴가/외근 관리", reason: "no_launcher_url" }],
     signToken: signer,
     fetchImpl: impl,
   });
@@ -332,7 +332,7 @@ test("🔴 주소를 몰라 **묻지도 못한** 시스템은 조용히 빠지�
   assert.equal(calls.length, 1, "묻지도 못한 곳에 요청을 보내지 않는다");
   assert.deepEqual(inbox.sources[1], {
     clientId: "dss-leave",
-    name: "휴가 관리",
+    name: "휴가/외근 관리",
     status: "failed",
     reason: "no_launcher_url",
   });

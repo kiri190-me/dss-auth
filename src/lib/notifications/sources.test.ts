@@ -34,14 +34,14 @@ test("알림 통로를 가진 시스템에만 묻는다", () => {
   );
 });
 
-test("🔴 휴가 관리(dss-leave)에도 묻는다 — 통로를 연 둘째 시스템이다", () => {
+test("🔴 휴가/외근 관리(dss-leave)에도 묻는다 — 통로를 연 둘째 시스템이다", () => {
   // 2026-09-22. 열쇠는 clients.client_id 이고, 그 값이 곧 토큰의 aud 가 된다 —
   // 한 글자라도 다르면 휴가 쪽이 401 로 거절하고 증상은 「휴가 결재 알림이
   // 안 온다」 하나뿐이다.
   const { sources } = toNotificationSources([
     tile({
       clientId: "dss-leave",
-      name: "DSS 휴가 관리",
+      name: "DSS 휴가/외근 관리",
       launcherUrl: "http://192.168.0.12:3700/",
     }),
   ]);
@@ -161,7 +161,7 @@ test("🔴 통로를 가진 시스템은 여섯이고, 저마다 두 경로를 �
 test("세 시스템이 다 오면 셋 다 묻는다", () => {
   const { sources, skipped } = toNotificationSources([
     tile(),
-    tile({ clientId: "dss-leave", name: "DSS 휴가 관리", launcherUrl: "http://192.168.0.12:3700/" }),
+    tile({ clientId: "dss-leave", name: "DSS 휴가/외근 관리", launcherUrl: "http://192.168.0.12:3700/" }),
     tile({
       clientId: "dss-improvements",
       name: "DSS 개선요청",
@@ -178,7 +178,7 @@ test("세 시스템이 다 오면 셋 다 묻는다", () => {
 test("두 시스템이 다 오면 둘 다 묻는다 — 한쪽이 다른 쪽을 가리지 않는다", () => {
   const { sources, skipped } = toNotificationSources([
     tile(),
-    tile({ clientId: "dss-leave", name: "DSS 휴가 관리", launcherUrl: "http://192.168.0.12:3700/" }),
+    tile({ clientId: "dss-leave", name: "DSS 휴가/외근 관리", launcherUrl: "http://192.168.0.12:3700/" }),
   ]);
   assert.deepEqual(
     sources.map((source) => source.clientId),
@@ -260,7 +260,7 @@ test("알림이 없는 시스템은 skipped 에도 적지 않는다 — 빠지�
 test("받은 차례를 지킨다 — sort_order 가 곧 종에 보일 차례다", () => {
   // 알림이 없는 시스템은 사이에 끼어 있어도 차례를 흔들지 않는다.
   const two = toNotificationSources([
-    tile({ clientId: "dss-leave", name: "DSS 휴가 관리" }),
+    tile({ clientId: "dss-leave", name: "DSS 휴가/외근 관리" }),
     tile({ clientId: "dss-meters" }),
     tile(),
   ]);

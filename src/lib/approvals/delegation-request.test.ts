@@ -1062,7 +1062,7 @@ test("🔴 전파가 실패하면 503 이고, **어느 시스템이** 안 됐는
     writeResult: {
       ok: false,
       code: "PROPAGATION_FAILED",
-      message: "휴가 관리에 결재권 위임을 전달하지 못했습니다. 잠시 뒤 다시 시도해 주세요.",
+      message: "휴가/외근 관리에 결재권 위임을 전달하지 못했습니다. 잠시 뒤 다시 시도해 주세요.",
       failedSystems: ["dss-leave"],
     },
   });

@@ -35,7 +35,7 @@ const INVENTORY: ApprovalHistorySource = {
 };
 const LEAVE: ApprovalHistorySource = {
   clientId: "dss-leave",
-  name: "휴가 관리",
+  name: "휴가/외근 관리",
   historyUrl: "http://leave.test/api/integration/approval-history",
 };
 
@@ -302,7 +302,7 @@ test("🔴 주소를 몰라 **묻지도 못한** 집도 이름과 함께 올라�
 
   const history = await gatherApprovalHistory({
     sources: [AS],
-    unreachable: [{ clientId: "dss-leave", name: "휴가 관리", reason: "no_launcher_url" }],
+    unreachable: [{ clientId: "dss-leave", name: "휴가/외근 관리", reason: "no_launcher_url" }],
     period: NOVEMBER,
     signToken: signer,
     fetchImpl: impl,
@@ -311,7 +311,7 @@ test("🔴 주소를 몰라 **묻지도 못한** 집도 이름과 함께 올라�
   assert.equal(history.sources.length, 2);
   const last = history.sources[1];
   assert.equal(last.status, "failed");
-  assert.equal(last.name, "휴가 관리");
+  assert.equal(last.name, "휴가/외근 관리");
   assert.equal(last.status === "failed" && last.reason, "no_launcher_url");
   assert.equal(history.degraded, true);
 });
@@ -371,7 +371,7 @@ test("🔴 셋을 합쳐 **새것부터** 세운다 — 집별로 뭉쳐 있으�
   // 🔴 집 이름이 줄마다 붙는다 — 각 집은 제 이름을 모른다.
   assert.deepEqual(
     history.entries.map((entry) => entry.sourceName),
-    ["A/S 관리", "휴가 관리", "A/S 관리"]
+    ["A/S 관리", "휴가/외근 관리", "A/S 관리"]
   );
 });
 

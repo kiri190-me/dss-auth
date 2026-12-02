@@ -352,7 +352,7 @@ test("🔴 점은 개선요청에만 찍는다 — A/S 에 밀린 일이 있어�
   // 좁아진 것은 포털 타일 위의 점뿐이다(merge.ts 의 TILE_DOT_CLIENT_IDS).
   const sources = [
     status({ clientId: "rf-service-system", name: "DSS A/S 관리 시스템", count: 2 }),
-    status({ clientId: "dss-leave", name: "DSS 휴가 관리", count: 5 }),
+    status({ clientId: "dss-leave", name: "DSS 휴가/외근 관리", count: 5 }),
     status({ clientId: "dss-improvements", count: 1 }),
   ];
 

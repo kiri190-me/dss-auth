@@ -22,7 +22,7 @@ const AS: ApprovalSource = {
 };
 const LEAVE: ApprovalSource = {
   clientId: "dss-leave",
-  name: "휴가 관리",
+  name: "휴가/외근 관리",
   approvalsUrl: "http://leave.test/api/integration/approvals",
 };
 

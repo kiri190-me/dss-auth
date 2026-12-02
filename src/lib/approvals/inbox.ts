@@ -25,7 +25,7 @@
  * 한 시스템이 뚫렸을 때 메일 본문으로 글자를 밀어 넣는 길까지 함께 닫힌다.
  *
  * ── 🔴 「결재할 것이 없다」와 「물어볼 수 없다」를 가른다 ──────────────────
- * 휴가 관리는 계정과 직원이 이어지지 않은 사람에게
+ * 휴가/외근 관리는 계정과 직원이 이어지지 않은 사람에게
  * `{"items":[],"count":0,"unavailable":"employee_not_linked"}` 를 준다. 그것은
  * **「결재할 게 없다」가 아니다** — 이을 것이 안 이어져 있다는 신고다. 아래
  * `unavailable` 로 구별해 올리고, 작업 기록에 따로 센다(approvals/run.ts).
@@ -43,7 +43,7 @@ export type ApprovalInboxItem = {
 export type ParsedApprovalInbox = {
   items: ApprovalInboxItem[];
   /**
-   * 「물어보기는 했는데 답할 수 없는 사정」. 지금은 휴가 관리의
+   * 「물어보기는 했는데 답할 수 없는 사정」. 지금은 휴가/외근 관리의
    * `employee_not_linked` 하나다.
    *
    * 🔵 글자를 미리 정해 두지 않고 **받은 그대로** 담는다. 사정이 하나 더 생기는

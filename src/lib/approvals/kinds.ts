@@ -98,7 +98,7 @@ export const APPROVAL_MAIL_KINDS: readonly ApprovalMailKindEntry[] = [
     clientId: "dss-leave",
     kind: "LEAVE_REQUEST",
     label: "휴가 신청 결재",
-    systemLabel: "휴가 관리",
+    systemLabel: "휴가/외근 관리",
   },
 ];
 

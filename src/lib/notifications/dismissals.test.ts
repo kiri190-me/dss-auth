@@ -42,7 +42,7 @@ function feed(over: Partial<PortalNotificationFeed> = {}): PortalNotificationFee
     count: 2,
     sources: [
       { clientId: "rf-service-system", name: "DSS A/S 관리 시스템", ok: true, count: 1 },
-      { clientId: "dss-leave", name: "DSS 휴가 관리", ok: true, count: 1 },
+      { clientId: "dss-leave", name: "DSS 휴가/외근 관리", ok: true, count: 1 },
     ],
     degraded: false,
   };
@@ -328,7 +328,7 @@ test("🔴 degraded 와 sources 의 차례·ok 는 그대로다", () => {
     count: 1,
     sources: [
       { clientId: "rf-service-system", name: "DSS A/S 관리 시스템", ok: false, count: 0 },
-      { clientId: "dss-leave", name: "DSS 휴가 관리", ok: true, count: 1 },
+      { clientId: "dss-leave", name: "DSS 휴가/외근 관리", ok: true, count: 1 },
     ],
     degraded: true,
   });
@@ -336,7 +336,7 @@ test("🔴 degraded 와 sources 의 차례·ok 는 그대로다", () => {
   assert.equal(applied.degraded, true);
   assert.deepEqual(applied.sources, [
     { clientId: "rf-service-system", name: "DSS A/S 관리 시스템", ok: false, count: 0 },
-    { clientId: "dss-leave", name: "DSS 휴가 관리", ok: true, count: 0 },
+    { clientId: "dss-leave", name: "DSS 휴가/외근 관리", ok: true, count: 0 },
   ]);
 });
 

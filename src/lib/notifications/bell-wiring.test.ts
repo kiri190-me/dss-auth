@@ -238,7 +238,7 @@ function row(overrides: Partial<NotificationBellItem> = {}): NotificationBellIte
   return {
     key: "dss-leave:FAKE-0001",
     sourceId: "dss-leave",
-    sourceName: "휴가 관리",
+    sourceName: "휴가/외근 관리",
     id: "FAKE-0001",
     kind: "FAKE_APPROVAL",
     kindLabel: "결재 대기",

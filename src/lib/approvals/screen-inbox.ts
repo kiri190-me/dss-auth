@@ -88,7 +88,7 @@ export type ParsedScreenInbox = {
    */
   dropped: number;
   /**
-   * 「물어보기는 했는데 답할 수 없는 사정」. 지금은 휴가 관리의
+   * 「물어보기는 했는데 답할 수 없는 사정」. 지금은 휴가/외근 관리의
    * `employee_not_linked` 하나다.
    *
    * 🔵 메일 쪽과 같이 **받은 그대로** 담는다. 글자를 미리 정해 두면 사정이 하나

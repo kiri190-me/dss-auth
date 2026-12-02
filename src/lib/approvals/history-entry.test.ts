@@ -24,7 +24,7 @@ import { screenApprovalKey } from "./screen-inbox";
  */
 
 const AS = { clientId: "rf-service-system", name: "A/S 관리" };
-const LEAVE = { clientId: "dss-leave", name: "휴가 관리" };
+const LEAVE = { clientId: "dss-leave", name: "휴가/외근 관리" };
 
 /** 🔴 값은 전부 가짜다. */
 function row(over: Record<string, unknown> = {}) {
@@ -65,7 +65,7 @@ test("🔴 포털이 셋을 붙인다 — 각 집은 제 이름도, 남의 집 i
 
   assert.equal(fromAs.entries[0].sourceId, "rf-service-system");
   assert.equal(fromAs.entries[0].sourceName, "A/S 관리");
-  assert.equal(fromLeave.entries[0].sourceName, "휴가 관리");
+  assert.equal(fromLeave.entries[0].sourceName, "휴가/외근 관리");
 
   // 🔴 같은 id 라도 열쇠가 갈린다. 안 갈리면 승인함이 줄을 잘못 지운다.
   assert.notEqual(fromAs.entries[0].key, fromLeave.entries[0].key);

@@ -45,7 +45,7 @@ const INBOX: ScreenApprovalInbox = {
     { clientId: "dss-inventory", name: "재고 관리", status: "failed", reason: "http_503" },
     {
       clientId: "dss-leave",
-      name: "휴가 관리",
+      name: "휴가/외근 관리",
       status: "unavailable",
       reason: "employee_not_linked",
     },

@@ -169,14 +169,14 @@ test("빈 목록은 정상이다 — 결재할 것이 없는 사람이 대부분
 test("🔴 휴가의 계정 미연결은 **받은 글자 그대로** 올린다", () => {
   const parsed = parseScreenApprovalInbox(
     { items: [], count: 0, unavailable: "employee_not_linked" },
-    { clientId: "dss-leave", name: "휴가 관리" }
+    { clientId: "dss-leave", name: "휴가/외근 관리" }
   );
   assert.equal(parsed?.unavailable, "employee_not_linked");
 
   // 🔵 모르는 사정도 버리지 않는다 — 버리면 「0건」과 구별되지 않는다.
   const later = parseScreenApprovalInbox(
     { items: [], unavailable: "payroll_locked" },
-    { clientId: "dss-leave", name: "휴가 관리" }
+    { clientId: "dss-leave", name: "휴가/외근 관리" }
   );
   assert.equal(later?.unavailable, "payroll_locked");
 });
