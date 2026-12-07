@@ -9,6 +9,11 @@ import { clientIp, redirectTo } from "@/lib/http/redirect";
 import { detectLanAddresses } from "@/lib/config/lan-address";
 import { isRegisteredRedirectUri } from "@/lib/oidc/redirect-uri";
 import {
+  LOGOUT_REAUTH_COOKIE,
+  LOGOUT_REAUTH_VALUE,
+  logoutReauthCookieOptions,
+} from "@/lib/session/logout-reauth";
+import {
   readSsoSession,
   revokeSsoSession,
   SSO_COOKIE_NAME,
@@ -141,5 +146,30 @@ export async function GET(request: NextRequest) {
     path: "/",
     maxAge: 0,
   });
+
+  // 「로그아웃 뒤 한 번만 다시 묻기」 표시를 심는다(2026-12-07).
+  //
+  // 🔴 사이트에서 시작한 로그아웃도 결국 이 자리를 지난다 — 일곱 시스템 중
+  // 어느 곳도 자기 화면에서 포털 세션을 직접 끊지 않는다. 그래서 포털 화면의
+  // 단추(api/session/logout)와 **여기 둘 다**에 심어야 「로그아웃 뒤 한 번」이
+  // 통로에 관계없이 같은 뜻이 된다.
+  //
+  // 🔴 사이트가 겪는 일은 하나도 바뀌지 않는다. 위에서 정한 destination
+  // (post_logout_redirect_uri와 state)도 백채널 통보도 그대로고, 이 줄은
+  // 쿠키 하나를 더 실을 뿐이다. 심는 경로가 `/api/kakao` 아래라 사이트로
+  // 돌아가는 요청에는 애초에 따라가지도 않는다.
+  //
+  // try와 자리의 까닭은 api/session/logout/route.ts와 같다 — 쿠키 하나 때문에
+  // 로그아웃이 깨지면 안 되고, 던지면 이 응답 자체가 사라진다.
+  try {
+    response.cookies.set(
+      LOGOUT_REAUTH_COOKIE,
+      LOGOUT_REAUTH_VALUE,
+      logoutReauthCookieOptions(secureCookiesEnabled())
+    );
+  } catch (error) {
+    console.error("[logout] 재인증 표시를 심지 못했습니다:", error);
+  }
+
   return response;
 }

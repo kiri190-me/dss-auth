@@ -9,6 +9,10 @@ import {
   sanitizeReturnTo,
   signLoginTx,
 } from "@/lib/session/login-tx";
+import {
+  LOGOUT_REAUTH_COOKIE,
+  shouldReauthenticate,
+} from "@/lib/session/logout-reauth";
 
 /**
  * 카카오 로그인 시작.
@@ -27,7 +31,25 @@ export async function GET(request: NextRequest) {
 
   const tx = await signLoginTx({ state, nonce, codeVerifier, returnTo });
 
-  const response = redirectTo(buildKakaoAuthorizeUrl({ state, nonce, codeVerifier }), 302);
+  // 로그아웃 뒤 첫 로그인인가. 표시가 있을 때만 카카오에 「다시 물어 달라」고
+  // 한다(`prompt=login`). 조건 없이 붙였다가 되돌린 적이 있고, 그 기록과
+  // 이번에 조건을 붙여 되살린 까닭은 lib/kakao/client.ts 주석에 있다.
+  const forceReauth = shouldReauthenticate(
+    request.cookies.get(LOGOUT_REAUTH_COOKIE)?.value
+  );
+
+  const response = redirectTo(
+    buildKakaoAuthorizeUrl({ state, nonce, codeVerifier, forceReauth }),
+    302
+  );
+
+  // 🔴 표시는 **여기서 지우지 않는다.** 지우면 카카오 화면에서 그만두고 돌아온
+  // 사람은 아직 아무것도 다시 치지 않았는데 표시가 사라져서, 다시 눌러도 그냥
+  // 통과한다. 로그아웃을 눌렀던 사실이 한 번의 변심으로 없던 일이 되는 셈이다.
+  //
+  // 지우는 자리는 **실제로 다녀온** 콜백 하나다(api/kakao/callback). 거기까지
+  // 못 돌아오는 경우(카카오 화면에서 창을 닫는 등)는 쿠키 수명이 받친다 —
+  // session/logout-reauth.ts의 `LOGOUT_REAUTH_MAX_AGE_SECONDS`.
   response.cookies.set(LOGIN_TX_COOKIE, tx, {
     httpOnly: true,
     sameSite: "lax",

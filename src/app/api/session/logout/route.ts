@@ -4,6 +4,11 @@ import { clearDismissals } from "@/lib/db/mutations/notification-dismissals";
 import { notifyBackchannelLogout } from "@/lib/oidc/backchannel-logout";
 import { clientIp, redirectTo } from "@/lib/http/redirect";
 import {
+  LOGOUT_REAUTH_COOKIE,
+  LOGOUT_REAUTH_VALUE,
+  logoutReauthCookieOptions,
+} from "@/lib/session/logout-reauth";
+import {
   readSsoSession,
   revokeSsoSession,
   SSO_COOKIE_NAME,
@@ -77,5 +82,35 @@ export async function POST(request: Request) {
     path: "/",
     maxAge: 0,
   });
+
+  // 「로그아웃 뒤 한 번만 다시 묻기」 표시를 심는다(2026-12-07).
+  //
+  // 🔴 **더하기일 뿐이다.** 위에서 하던 일(세션 폐기·감사 기록·지움 정리·
+  // 백채널 통보)도 바로 위의 세션 쿠키 삭제도 하나도 바뀌지 않았고, 이 줄은
+  // 그 전부가 끝난 **뒤**에 온다.
+  //
+  // `if (session)` 바깥인 것도 일부러다. 세션이 이미 만료된 채로 로그아웃을
+  // 눌렀더라도 사람이 원한 것은 「나를 떼어 달라」이고, 다음 로그인에서 다시
+  // 물어야 하는 것은 같다.
+  //
+  // try로 감싼 까닭: 쿠키 하나 때문에 로그아웃이 깨지면 안 된다. 라우트 안에서
+  // 던지면 **이 응답 자체가 사라지고**, 세션은 DB에서 이미 폐기됐는데
+  // 브라우저에는 세션 쿠키가 그대로 남는 가장 나쁜 끝이 된다. 지금 이 자리에서
+  // 던질 만한 것은 secureCookiesEnabled() 하나뿐이고(issuer 설정을 읽다 던진다
+  // — config/env.ts) 바로 위 세션 쿠키 삭제가 같은 함수를 이미 불렀으니 실제로
+  // 여기까지 오기 전에 터진다. 그래도 감싸 두는 것은 **이것이 새로 더한
+  // 줄**이기 때문이다 — 더한 것 때문에 원래 되던 일이 안 되는 길을 열어 두지
+  // 않는다. 표시를 못 심으면 「다음 로그인에서 안 묻는다」 하나로 끝나고,
+  // 그건 오늘까지의 동작 그대로다.
+  try {
+    response.cookies.set(
+      LOGOUT_REAUTH_COOKIE,
+      LOGOUT_REAUTH_VALUE,
+      logoutReauthCookieOptions(secureCookiesEnabled())
+    );
+  } catch (error) {
+    console.error("[logout] 재인증 표시를 심지 못했습니다:", error);
+  }
+
   return response;
 }
